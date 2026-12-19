@@ -3,6 +3,8 @@
 Desktop retro iseng yang jalan di browser — tanpa library, tanpa server, tanpa build step.
 Semua ikon berupa SVG sprite inline dan seluruh logika memakai vanilla JS.
 
+**Demo live:** https://encruption29.github.io/encruption-os98/
+
 ## Cara menjalankan
 
 Buka `index.html` langsung di browser, atau sajikan folder ini:
