@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#191542" />
+    <meta name="description" content="Encruption OS 98 — desktop retro iseng di browser: Minesweeper, Notepad, Kalkulator, dan Terminal." />
+    <title>Encruption OS 98</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h1 class="sr-only">Encruption OS 98</h1>
+
+    <!-- Kumpulan ikon SVG (sprite) -->
+    <svg class="svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="i-logo" viewBox="0 0 32 32">
+        <rect x="1" y="1" width="30" height="30" rx="6" fill="#5645d4" />
+        <rect x="1" y="1" width="30" height="30" rx="6" fill="none" stroke="#2c228f" stroke-width="2" />
+        <path d="M5 6.5h14" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".35" />
+        <rect x="9" y="7" width="15" height="4.5" rx="1" fill="#fff" />
+        <rect x="9" y="7" width="5" height="18" rx="1" fill="#fff" />
+        <rect x="9" y="13.75" width="11" height="4.5" rx="1" fill="#fff" />
+        <rect x="9" y="20.5" width="15" height="4.5" rx="1" fill="#fff" />
+      </symbol>
+
+      <symbol id="i-mines" viewBox="0 0 32 32">
+        <path d="M8 19h3M21 19h3M15.5 9v3M15.5 24v3" stroke="#161616" stroke-width="2.4" stroke-linecap="round" />
+        <path d="M10 12.5l2 2M21 12.5l-2 2M10 23.5l2-2M21 23.5l-2-2" stroke="#161616" stroke-width="2.2" stroke-linecap="round" />
+        <circle cx="15.5" cy="18" r="7.5" fill="#161616" />
+        <circle cx="13" cy="15.5" r="2.1" fill="#fff" opacity=".38" />
+        <path d="M20 12l4-4" stroke="#7c3d00" stroke-width="2.4" stroke-linecap="round" />
+        <path d="M24.5 4.5v3M23 6h3M27 8v2.5M25.8 9.2h2.5" stroke="#ff9f1c" stroke-width="1.8" stroke-linecap="round" />
+      </symbol>
+
+      <symbol id="i-notepad" viewBox="0 0 32 32">
+        <rect x="7" y="4" width="18" height="24" rx="1.5" fill="#fff" stroke="#2b2b2b" stroke-width="1.8" />
+        <path d="M10 9h12M10 13h12M10 17h9M10 21h6" stroke="#6c7aa8" stroke-width="1.6" stroke-linecap="round" />
+        <path d="M19 23.5l5-5 2 2-5 5-2.5.5z" fill="#ffd166" stroke="#2b2b2b" stroke-width="1.4" stroke-linejoin="round" />
+        <path d="M23 19.2l2 2" stroke="#2b2b2b" stroke-width="1.2" />
+      </symbol>
+
+      <symbol id="i-calc" viewBox="0 0 32 32">
+        <rect x="6" y="4" width="20" height="24" rx="2" fill="#d8d8e6" stroke="#262626" stroke-width="1.8" />
+        <rect x="9" y="7" width="14" height="5" rx="1" fill="#9fe0ad" stroke="#262626" stroke-width="1" />
+        <rect x="9" y="15" width="3.6" height="3" fill="#4a4a5c" />
+        <rect x="14.2" y="15" width="3.6" height="3" fill="#4a4a5c" />
+        <rect x="19.4" y="15" width="3.6" height="3" fill="#4a4a5c" />
+        <rect x="9" y="20" width="3.6" height="3" fill="#4a4a5c" />
+        <rect x="14.2" y="20" width="3.6" height="3" fill="#4a4a5c" />
+        <rect x="19.4" y="20" width="3.6" height="5" rx="1" fill="#5645d4" />
+      </symbol>
+
+      <symbol id="i-terminal" viewBox="0 0 32 32">
+        <rect x="4" y="6" width="24" height="20" rx="2" fill="#111827" stroke="#262626" stroke-width="1.8" />
+        <path d="M9 12l4 3.5-4 3.5M15 19h7" stroke="#7dffb5" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+
+      <symbol id="i-about" viewBox="0 0 32 32">
+        <rect x="4" y="4" width="24" height="18" rx="2" fill="#e9e5ff" stroke="#262626" stroke-width="1.8" />
+        <rect x="12" y="23" width="8" height="2.6" fill="#262626" />
+        <rect x="9" y="26" width="14" height="2" rx="1" fill="#262626" />
+        <circle cx="16" cy="13" r="5.6" fill="#5645d4" />
+        <rect x="15" y="10.3" width="2" height="2" rx="1" fill="#fff" />
+        <rect x="15" y="13.3" width="2" height="4" rx="1" fill="#fff" />
+      </symbol>
+
+      <symbol id="i-power" viewBox="0 0 32 32">
+        <path d="M16 5v11" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" />
+        <path d="M10 9a9 9 0 1 0 12 0" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" />
+      </symbol>
+
+      <symbol id="i-speaker" viewBox="0 0 24 24">
+        <path d="M4 9.5h4l5-4.2v13.4l-5-4.2H4z" fill="currentColor" />
+        <path d="M16 9a4.5 4.5 0 0 1 0 6M18.8 6.4a8.2 8.2 0 0 1 0 11.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      </symbol>
+
+      <symbol id="i-speaker-mute" viewBox="0 0 24 24">
+        <path d="M4 9.5h4l5-4.2v13.4l-5-4.2H4z" fill="currentColor" />
+        <path d="M16.2 9.5l4.6 5M20.8 9.5l-4.6 5" stroke="#b3261e" stroke-width="2" stroke-linecap="round" />
+      </symbol>
+
+      <symbol id="i-min" viewBox="0 0 10 10">
+        <rect x="1" y="7" width="6" height="1.8" fill="currentColor" />
+      </symbol>
+
+      <symbol id="i-max" viewBox="0 0 10 10">
+        <rect x="1" y="1.5" width="8" height="7.4" fill="none" stroke="currentColor" stroke-width="1.3" />
+        <rect x="1" y="1.5" width="8" height="2" fill="currentColor" />
+      </symbol>
+
+      <symbol id="i-restore" viewBox="0 0 10 10">
+        <rect x="1" y="3" width="6" height="5.5" fill="none" stroke="currentColor" stroke-width="1.2" />
+        <path d="M3.2 3V1.5H8.6V7H7" fill="none" stroke="currentColor" stroke-width="1.2" />
+      </symbol>
+
+      <symbol id="i-close" viewBox="0 0 10 10">
+        <path d="M2 2l6 6M8 2L2 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+      </symbol>
+    </svg>
+
+    <div class="desktop" id="desktop">
+      <span class="desktop-watermark" aria-hidden="true">E</span>
+
+      <div class="desktop-icons" id="desktop-icons" role="group" aria-label="Ikon desktop">
+        <button class="desktop-icon" type="button" data-open="mines">
+          <span class="desktop-icon-img"><svg class="ic" aria-hidden="true"><use href="#i-mines"></use></svg></span>
+          <span class="desktop-icon-label">Minesweeper</span>
+        </button>
+        <button class="desktop-icon" type="button" data-open="notepad">
+          <span class="desktop-icon-img"><svg class="ic" aria-hidden="true"><use href="#i-notepad"></use></svg></span>
+          <span class="desktop-icon-label">Notepad</span>
+        </button>
+        <button class="desktop-icon" type="button" data-open="calc">
+          <span class="desktop-icon-img"><svg class="ic" aria-hidden="true"><use href="#i-calc"></use></svg></span>
+          <span class="desktop-icon-label">Kalkulator</span>
+        </button>
+        <button class="desktop-icon" type="button" data-open="terminal">
+          <span class="desktop-icon-img"><svg class="ic" aria-hidden="true"><use href="#i-terminal"></use></svg></span>
+          <span class="desktop-icon-label">Terminal</span>
+        </button>
+        <button class="desktop-icon" type="button" data-open="about">
+          <span class="desktop-icon-img"><svg class="ic" aria-hidden="true"><use href="#i-about"></use></svg></span>
+          <span class="desktop-icon-label">Tentang</span>
+        </button>
+      </div>
+
+      <div class="windows-layer" id="windows-layer"></div>
+    </div>
+
+    <footer class="taskbar" id="taskbar">
+      <button id="start-btn" class="start-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="start-menu">
+        <svg class="ic" aria-hidden="true"><use href="#i-logo"></use></svg>
+        <span>Start</span>
+      </button>
+      <div class="taskbar-divider" aria-hidden="true"></div>
+      <div class="taskbar-windows" id="taskbar-windows"></div>
+      <div class="tray">
+        <button id="sound-btn" class="tray-btn" type="button" aria-label="Matikan suara UI" aria-pressed="true" title="Suara UI: aktif">
+          <svg class="ic" aria-hidden="true"><use href="#i-speaker" data-sound-use></use></svg>
+        </button>
+        <div class="tray-clock" id="clock" title="">--:--</div>
+      </div>
+    </footer>
+
+    <div class="start-menu" id="start-menu" role="menu" aria-label="Menu Start" hidden>
+      <div class="start-strip" aria-hidden="true">
+        <span>Encruption</span>
+        <strong>98</strong>
+      </div>
+      <div class="start-items">
+        <button class="start-item" type="button" role="menuitem" data-open="mines">
+          <svg class="ic" aria-hidden="true"><use href="#i-mines"></use></svg>
+          <span>Minesweeper</span>
+        </button>
+        <button class="start-item" type="button" role="menuitem" data-open="notepad">
+          <svg class="ic" aria-hidden="true"><use href="#i-notepad"></use></svg>
+          <span>Notepad</span>
+        </button>
+        <button class="start-item" type="button" role="menuitem" data-open="calc">
+          <svg class="ic" aria-hidden="true"><use href="#i-calc"></use></svg>
+          <span>Kalkulator</span>
+        </button>
+        <button class="start-item" type="button" role="menuitem" data-open="terminal">
+          <svg class="ic" aria-hidden="true"><use href="#i-terminal"></use></svg>
+          <span>Terminal</span>
+        </button>
+        <button class="start-item" type="button" role="menuitem" data-open="about">
+          <svg class="ic" aria-hidden="true"><use href="#i-about"></use></svg>
+          <span>Tentang Encruption OS 98</span>
+        </button>
+        <div class="start-sep" role="separator"></div>
+        <button class="start-item start-item-danger" type="button" role="menuitem" id="shutdown-btn">
+          <svg class="ic" aria-hidden="true"><use href="#i-power"></use></svg>
+          <span>Matikan...</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="overlay boot" id="boot" role="dialog" aria-label="Memulai Encruption OS 98">
+      <div class="boot-inner">
+        <div class="boot-logo"><svg class="ic" aria-hidden="true"><use href="#i-logo"></use></svg></div>
+        <p class="boot-brand">Encruption <span>OS 98</span></p>
+        <p class="boot-sub">Sistem sedang dimuat...</p>
+        <div class="boot-bar" aria-hidden="true"><span></span></div>
+        <p class="boot-skip">Klik atau tekan tombol apa saja untuk melewati</p>
+      </div>
+    </div>
+
+    <div class="overlay shutdown" id="shutdown" role="dialog" aria-label="Komputer dimatikan" hidden>
+      <div class="shutdown-inner">
+        <p class="shutdown-title">Sekarang aman mematikan komputer.</p>
+        <p class="shutdown-sub">Encruption OS 98 · Terima kasih sudah iseng.</p>
+        <button class="btn98" type="button" id="restart-btn">Hidupkan lagi</button>
+      </div>
+    </div>
+
+    <template id="tpl-window">
+      <section class="window" role="dialog" aria-modal="false" tabindex="-1">
+        <header class="titlebar">
+          <span class="titlebar-icon"><svg class="ic" aria-hidden="true"><use href="#i-logo"></use></svg></span>
+          <span class="titlebar-title"></span>
+          <div class="window-controls">
+            <button class="win-btn" type="button" data-act="min" aria-label="Kecilkan jendela" title="Kecilkan">
+              <svg class="ic" aria-hidden="true"><use href="#i-min"></use></svg>
+            </button>
+            <button class="win-btn" type="button" data-act="max" aria-label="Perbesar jendela" title="Perbesar">
+              <svg class="ic" aria-hidden="true"><use href="#i-max"></use></svg>
+            </button>
+            <button class="win-btn win-btn-close" type="button" data-act="close" aria-label="Tutup jendela" title="Tutup">
+              <svg class="ic" aria-hidden="true"><use href="#i-close"></use></svg>
+            </button>
+          </div>
+        </header>
+        <div class="window-body"></div>
+      </section>
+    </template>
+
+    <script src="js/core.js"></script>
+    <script src="js/apps-mines.js"></script>
+    <script src="js/apps-tools.js"></script>
+    <script src="js/apps-more.js"></script>
+    <script src="js/init.js"></script>
+  </body>
+</html>
